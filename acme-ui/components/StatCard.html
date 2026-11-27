@@ -1,0 +1,22 @@
+---
+props:
+  label: {type: string, required: true}
+  value: {type: string, required: true}
+  unit: {type: string, default: ""}
+  trend: {type: string, default: flat, oneof: [up, down, flat]}
+  delta: {type: string, default: ""}
+---
+{{/*
+StatCard: one number with its label and how it moved. Typed props with
+oneof: a trend other than up, down or flat fails when the page compiles,
+at the caller's line. Its stylesheet is the sibling StatCard.css.
+
+  <StatCard label="Revenue" value="12.4" unit="k USD" trend="up" delta="+8%" />
+*/}}
+<article class="{{ cx `acme-stat` (print `acme-stat--` .Props.trend) .Attrs.class }}" {{ attrs `class` }}>
+  <p class="acme-stat__label">{{ .Props.label }}</p>
+  <p class="acme-stat__value">{{ .Props.value }}{{ with .Props.unit }} <span class="acme-stat__unit">{{ . }}</span>{{ end }}</p>
+  {{- with .Props.delta }}
+  <p class="acme-stat__delta"><span aria-hidden="true">{{ if eq $.Props.trend `up` }}▲{{ else if eq $.Props.trend `down` }}▼{{ else }}■{{ end }}</span> {{ . }}<span class="acme-sr"> ({{ $.Props.trend }})</span></p>
+  {{- end }}
+</article>

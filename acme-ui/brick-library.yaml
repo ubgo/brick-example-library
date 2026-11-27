@@ -1,0 +1,18 @@
+# acme-ui: a small sample component library for brick. Every component
+# under components/ is a tag on every page of a site that lists the
+# library in brick.yaml's libraries:, vendored from a Git tag:
+#
+#   libraries:
+#     - github.com/ubgo/brick-example-library/acme-ui@v0.1.0
+#
+# or, in a Go program, embedded through this repository's Go package
+# (acmeui.Library()).
+name: acme-ui
+description: Sample components for brick - stat cards, notes, prices, a team list and a vote button.
+components: components
+# The engine versions this library works with; another engine refuses it
+# with both versions named.
+brick: ">=0.1.0"
+# Components whose stylesheet every page using the library links: the
+# --acme-* design tokens.
+global: [Tokens]

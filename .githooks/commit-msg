@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# The commit message carries no private name either.
+set -euo pipefail
+"$(dirname "$0")/names-guard.sh" < "$1"

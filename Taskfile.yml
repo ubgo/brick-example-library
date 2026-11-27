@@ -1,0 +1,45 @@
+version: "3"
+
+vars:
+  # The brick CLI: `go install github.com/ubgo/brick/cmd/brick@latest`, or
+  # BRICK=/path/to/brick task docs.
+  BRICK: '{{.BRICK | default "brick"}}'
+
+tasks:
+  default:
+    desc: List the tasks
+    cmds:
+      - task --list
+
+  test:
+    desc: Render every component through the library and compare with testdata/*.golden (race detector on)
+    cmds:
+      - go test -race -count=1 ./...
+
+  update:
+    desc: Rewrite testdata/*.golden after an intended change to a component, then review the diff
+    cmds:
+      - go test -count=1 ./... -update
+
+  docs:
+    desc: Print every component with its props and slots (brick docs)
+    cmds:
+      - '{{.BRICK}} docs acme-ui'
+
+  fmt:
+    desc: List component files brick fmt would change (brick fmt -l), and Go files gofmt would
+    cmds:
+      - '{{.BRICK}} fmt -l acme-ui'
+      - gofmt -l .
+
+  check:
+    desc: The gate before a tag - formatting, go vet and the tests
+    cmds:
+      - task: fmt
+      - go vet ./...
+      - task: test
+
+  hooks:
+    desc: Use the repository's git hooks (names guard, gitleaks) from .githooks/
+    cmds:
+      - git config core.hooksPath .githooks

@@ -1,0 +1,7 @@
+<p class="acme-price" >
+  <strong class="acme-price__now">€39.20</strong>
+  <s class="acme-price__was">€49.00</s>
+  <span class="acme-price__save">save €9.80</span>
+</p><p class="acme-price" >
+  <strong class="acme-price__now">$12.50</strong>
+</p>

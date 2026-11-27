@@ -1,0 +1,33 @@
+---
+use:
+  money: ~/lib/money.star
+load: money.price
+props:
+  amount: {type: float, required: true}
+  currency: {type: string, default: USD, oneof: [USD, EUR, GBP]}
+  discount: {type: int, default: 0}
+  # Set by the loader (money.price), never by the caller.
+  now: string
+  was: string
+  saving: string
+---
+{{/*
+PriceTag: a price, with the old price struck through when discounted.
+The arithmetic and formatting live in ~/lib/money.star, a Starlark
+loader, so the host needs a script engine (contrib/script-starlark).
+
+  <PriceTag amount="49" currency="EUR" discount="20" />
+*/}}
+<p class="{{ cx `acme-price` .Attrs.class }}" {{ attrs `class` }}>
+  <strong class="acme-price__now">{{ .Props.now }}</strong>
+  {{- with .Props.was }}
+  <s class="acme-price__was">{{ . }}</s>
+  <span class="acme-price__save">save {{ $.Props.saving }}</span>
+  {{- end }}
+</p>
+<brick:style>
+.acme-price { font-family: var(--acme-font); color: var(--acme-fg); margin: 0; display: flex; align-items: baseline; gap: calc(var(--acme-space) * 2); }
+.acme-price__now { font-size: 1.25rem; }
+.acme-price__was { color: var(--acme-muted); }
+.acme-price__save { font-size: .75rem; color: var(--acme-success); }
+</brick:style>

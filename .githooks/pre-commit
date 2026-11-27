@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Before a commit: no private names in the staged changes or file names,
+# and no secrets (gitleaks, when installed).
+set -euo pipefail
+dir=$(dirname "$0")
+{ git diff --cached --name-only; git diff --cached -U0 --no-color | grep '^+' || true; } | "$dir/names-guard.sh"
+if command -v gitleaks >/dev/null 2>&1; then
+	gitleaks protect --staged --redact --no-banner -v >/dev/null 2>&1 || { echo "pre-commit: gitleaks found a secret; run gitleaks protect --staged --redact -v" >&2; exit 1; }
+fi

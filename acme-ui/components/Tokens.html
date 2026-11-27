@@ -1,0 +1,27 @@
+{{/*
+Tokens: the library's design tokens. The manifest lists it under global:,
+so every page that uses acme-ui links this stylesheet without writing
+<Tokens />. Each token falls back to the brick UI kit's --bk-* token when
+the kit is on the page, and to a plain value when it is not, so the
+library looks at home next to the kit and still works without it.
+
+The <template> root renders nothing; a component needs a root element.
+*/}}
+<brick:style>
+:root {
+  --acme-font: var(--bk-font, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  --acme-fg: var(--bk-fg, #18181b);
+  --acme-muted: var(--bk-muted-fg, #71717a);
+  --acme-surface: var(--bk-surface, #ffffff);
+  --acme-border: var(--bk-border, #e4e4e7);
+  --acme-radius: var(--bk-radius, .5rem);
+  --acme-accent: var(--bk-primary, #4338ca);
+  --acme-accent-fg: var(--bk-primary-fg, #ffffff);
+  --acme-info: var(--bk-info, #2563eb);
+  --acme-success: var(--bk-success, #16a34a);
+  --acme-warning: var(--bk-warning, #d97706);
+  --acme-danger: var(--bk-danger, #dc2626);
+  --acme-space: var(--bk-spacing, .25rem);
+}
+</brick:style>
+<template class="acme-tokens"></template>

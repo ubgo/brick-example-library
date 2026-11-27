@@ -1,0 +1,6 @@
+<section class="acme-team" >
+  <h3 class="acme-team__heading">Staff</h3>
+  <ul class="acme-team__list">
+    <li class="acme-team__row"><a href="mailto:dana@example.com">Dana Wu</a></li>
+  </ul>
+</section>

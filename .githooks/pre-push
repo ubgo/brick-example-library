@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Before a push: every commit about to leave, its message and its changes,
+# passes the names guard.
+set -euo pipefail
+dir=$(dirname "$0")
+zero=0000000000000000000000000000000000000000
+while read -r _ local_sha _ remote_sha; do
+	[ "$local_sha" = "$zero" ] && continue
+	if [ "$remote_sha" = "$zero" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+	git log -p --no-color "$range" | "$dir/names-guard.sh"
+done

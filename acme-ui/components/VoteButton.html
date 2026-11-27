@@ -1,0 +1,38 @@
+---
+props:
+  label: {type: string, default: Useful}
+state:
+  votes: 0
+  voted: false
+---
+{{/*
+VoteButton: a stateful toggle. Its state lives on the server (the host
+sets brick.Options.State.Store); a click runs the toggle action, which
+returns the new state, and the button re-renders in place. With
+JavaScript off the button still works as a form post.
+
+  <VoteButton label="Helpful" />
+*/}}
+<brick:script>
+def toggle(state, props):
+    if state["voted"]:
+        return dict(state, votes = state["votes"] - 1, voted = False)
+    return dict(state, votes = state["votes"] + 1, voted = True)
+</brick:script>
+<button type="button" class="{{ cx `acme-vote` (cond .State.voted `acme-vote--on` ``) .Attrs.class }}" aria-pressed="{{ .State.voted }}" brick:click="toggle" {{ attrs `class` }}>
+  <span aria-hidden="true">▲</span> {{ .Props.label }} <span class="acme-vote__count">{{ .State.votes }}</span>
+</button>
+<brick:style>
+.acme-vote {
+  font: 500 .875rem/1 var(--acme-font);
+  color: var(--acme-fg);
+  background: var(--acme-surface);
+  border: 1px solid var(--acme-border);
+  border-radius: 999px;
+  padding: calc(var(--acme-space) * 2) calc(var(--acme-space) * 3);
+  display: inline-flex; align-items: center; gap: calc(var(--acme-space) * 2);
+  cursor: pointer;
+}
+.acme-vote--on { background: var(--acme-accent); border-color: var(--acme-accent); color: var(--acme-accent-fg); }
+.acme-vote__count { font-variant-numeric: tabular-nums; font-weight: 650; }
+</brick:style>

@@ -1,0 +1,33 @@
+---
+use:
+  team: ~/data/team.yaml
+props:
+  people: {type: list}
+  heading: {type: string, default: Team}
+---
+{{/*
+TeamList: a list of people. It reads the library's own ~/data/team.yaml
+unless the page passes :people, and each row can be drawn by the page
+through the scoped "member" block, which gets the person as .Slot.
+
+  <TeamList />
+  <TeamList :people=".Params.staff">
+    <brick:prop name="member"><a href="mailto:{{ .Slot.email }}">{{ .Slot.name }}</a></brick:prop>
+  </TeamList>
+*/}}
+<section class="{{ cx `acme-team` .Attrs.class }}" {{ attrs `class` }}>
+  <h3 class="acme-team__heading">{{ .Props.heading }}</h3>
+  <ul class="acme-team__list">
+    {{- range (or .Props.people .Data.team) }}
+    <li class="acme-team__row">{{ if hasNode "member" }}{{ node "member" . }}{{ else }}<span class="acme-team__name">{{ .name }}</span> <span class="acme-team__role">{{ .role }}</span>{{ end }}</li>
+    {{- end }}
+  </ul>
+</section>
+<brick:style>
+.acme-team { font-family: var(--acme-font); color: var(--acme-fg); }
+.acme-team__heading { margin: 0 0 calc(var(--acme-space) * 2); font-size: 1rem; }
+.acme-team__list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--acme-border); border-radius: var(--acme-radius); }
+.acme-team__row { padding: calc(var(--acme-space) * 2) calc(var(--acme-space) * 3); display: flex; justify-content: space-between; gap: calc(var(--acme-space) * 4); }
+.acme-team__row + .acme-team__row { border-top: 1px solid var(--acme-border); }
+.acme-team__role { color: var(--acme-muted); font-size: .875rem; }
+</brick:style>

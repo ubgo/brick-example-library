@@ -1,0 +1,19 @@
+/* Ships with <StatCard> on every page that uses it. */
+.acme-stat {
+  font-family: var(--acme-font);
+  color: var(--acme-fg);
+  background: var(--acme-surface);
+  border: 1px solid var(--acme-border);
+  border-radius: var(--acme-radius);
+  padding: calc(var(--acme-space) * 4);
+  min-width: 10rem;
+}
+.acme-stat p { margin: 0; }
+.acme-stat__label { color: var(--acme-muted); font-size: .8125rem; }
+.acme-stat__value { font-size: 1.75rem; font-weight: 650; letter-spacing: -.02em; margin-top: calc(var(--acme-space) * 1); }
+.acme-stat__unit { font-size: .875rem; font-weight: 500; color: var(--acme-muted); }
+.acme-stat__delta { font-size: .8125rem; margin-top: calc(var(--acme-space) * 2); }
+.acme-stat--up .acme-stat__delta { color: var(--acme-success); }
+.acme-stat--down .acme-stat__delta { color: var(--acme-danger); }
+.acme-stat--flat .acme-stat__delta { color: var(--acme-muted); }
+.acme-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

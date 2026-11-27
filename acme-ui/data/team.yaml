@@ -1,0 +1,4 @@
+# Sample people for <TeamList>. Synthetic names only.
+- {name: Alice Ng, role: Engineering, email: alice@example.com}
+- {name: Bob Rivera, role: Design, email: bob@example.com}
+- {name: Carol Diaz, role: Support, email: carol@example.com}

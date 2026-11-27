@@ -1,0 +1,47 @@
+---
+props:
+  tone: {type: string, default: info, oneof: [info, success, warning]}
+brick:
+  slots:
+    title: {doc: "A short heading, any markup"}
+    actions: {doc: "Buttons or links under the body"}
+    children: {required: true}
+---
+{{/*
+Note: a boxed note. Markup goes in through slots: the body between the
+tags (children, required), and the optional title and actions blocks.
+A misspelled block name fails at compile, at the caller's line.
+
+  <Note tone="warning">
+    <brick:prop name="title">Heads up</brick:prop>
+    <p>The import runs tonight.</p>
+    <brick:prop name="actions"><a href="/imports">See imports</a></brick:prop>
+  </Note>
+*/}}
+<aside class="{{ cx `acme-note` (print `acme-note--` .Props.tone) .Attrs.class }}" role="note" {{ attrs `class` }}>
+  {{- if hasNode "title" }}
+  <p class="acme-note__title">{{ node "title" }}</p>
+  {{- end }}
+  <div class="acme-note__body">{{ children }}</div>
+  {{- if hasNode "actions" }}
+  <div class="acme-note__actions">{{ node "actions" }}</div>
+  {{- end }}
+</aside>
+<brick:style>
+.acme-note {
+  --acme-note-tone: var(--acme-info);
+  font-family: var(--acme-font);
+  color: var(--acme-fg);
+  border: 1px solid var(--acme-border);
+  border-left: 4px solid var(--acme-note-tone);
+  border-radius: var(--acme-radius);
+  background: var(--acme-surface);
+  padding: calc(var(--acme-space) * 3) calc(var(--acme-space) * 4);
+}
+.acme-note--success { --acme-note-tone: var(--acme-success); }
+.acme-note--warning { --acme-note-tone: var(--acme-warning); }
+.acme-note__title { margin: 0 0 calc(var(--acme-space) * 1); font-weight: 600; }
+.acme-note__body > :first-child { margin-top: 0; }
+.acme-note__body > :last-child { margin-bottom: 0; }
+.acme-note__actions { margin-top: calc(var(--acme-space) * 3); display: flex; gap: calc(var(--acme-space) * 2); }
+</brick:style>

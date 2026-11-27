@@ -1,0 +1,5 @@
+<article class="acme-stat acme-stat--up wide" >
+  <p class="acme-stat__label">Revenue</p>
+  <p class="acme-stat__value">12.4 <span class="acme-stat__unit">k USD</span></p>
+  <p class="acme-stat__delta"><span aria-hidden="true">▲</span> &#43;8%<span class="acme-sr"> (up)</span></p>
+</article>
