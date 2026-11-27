@@ -18,6 +18,6 @@ require (
 // commit's pseudo-version here (remote versions, never a local path).
 // Delete this block once brick tags v0.1.0.
 replace (
-	github.com/ubgo/brick v0.1.0 => github.com/ubgo/brick v0.0.0-20261127082244-700700772958
-	github.com/ubgo/brick/contrib/script-starlark v0.1.0 => github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261127082244-700700772958
+	github.com/ubgo/brick v0.1.0 => github.com/ubgo/brick v0.0.0-20261127085527-df528cc33a2f
+	github.com/ubgo/brick/contrib/script-starlark v0.1.0 => github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261127085527-df528cc33a2f
 )

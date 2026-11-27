@@ -3,10 +3,13 @@
 # library in brick.yaml's libraries:, vendored from a Git tag:
 #
 #   libraries:
-#     - github.com/ubgo/brick-example-library/acme-ui@v0.1.0
+#     - github.com/ubgo/brick-example-library@v0.2.0
 #
 # or, in a Go program, embedded through this repository's Go package
-# (acmeui.Library()).
+# (acmeui.Library()). The library is the repository's root: brick vendor
+# copies this manifest, the LICENSE, components/ and the files they import
+# (data/team.yaml, lib/money.star), never the README, Taskfile, go.mod or
+# tests beside them. A file only read by path would go in files:.
 name: acme-ui
 description: Sample components for brick - stat cards, notes, prices, a team list and a vote button.
 components: components

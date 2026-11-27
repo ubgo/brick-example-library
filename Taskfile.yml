@@ -24,12 +24,12 @@ tasks:
   docs:
     desc: Print every component with its props and slots (brick docs)
     cmds:
-      - '{{.BRICK}} docs acme-ui'
+      - '{{.BRICK}} docs .'
 
   fmt:
     desc: List component files brick fmt would change (brick fmt -l), and Go files gofmt would
     cmds:
-      - '{{.BRICK}} fmt -l acme-ui'
+      - '{{.BRICK}} fmt -l components'
       - gofmt -l .
 
   check:

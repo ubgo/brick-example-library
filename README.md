@@ -8,23 +8,26 @@ A small sample component library for [brick](https://github.com/ubgo/brick), wri
 
 ## What is in it
 
-The library is the `acme-ui/` folder. Everything else in the repository (this README, the Go package, the tests) is around it, and `brick vendor` copies only the folder.
+The library is the root of this repository. The README, Taskfile, Go package and tests sit beside it, and `brick vendor` leaves them behind: it copies only the manifest, the licence, `components/` and the files those components import.
 
 ```text
-acme-ui/
-  brick-library.yaml        the manifest: name, components folder, engine pin, global stylesheets
-  components/
-    Tokens.html             --acme-* design tokens, linked on every page (global:)
-    StatCard.html + .css    typed props with oneof, its own sibling stylesheet
-    Note.html               slots: required children, optional title and actions blocks
-    PriceTag.html           a Starlark loader (lib/money.star) computes the price
-    TeamList.html           reads the library's own data/team.yaml; a scoped slot draws each row
-    VoteButton.html         a stateful component with an action
-  data/team.yaml            sample people (synthetic names)
-  lib/money.star            price arithmetic for PriceTag
-acmeui.go                   the same folder as a Go package (embed), for Go programs
-acmeui_test.go              bricktest tests and golden files in testdata/
+brick-library.yaml          the manifest: name, components folder, engine pin, global stylesheets
+components/
+  Tokens.html               --acme-* design tokens, linked on every page (global:)
+  StatCard.html + .css      typed props with oneof, its own sibling stylesheet
+  Note.html                 slots: required children, optional title and actions blocks
+  PriceTag.html             a Starlark loader (lib/money.star) computes the price
+  TeamList.html             reads the library's own data/team.yaml; a scoped slot draws each row
+  VoteButton.html           a stateful component with an action
+data/team.yaml              sample people (synthetic names), imported by TeamList
+lib/money.star              price arithmetic, imported by PriceTag
+LICENSE                     travels with every vendored copy
+acmeui.go                   the same files as a Go package (embed), for Go programs; not vendored
+acmeui_test.go              bricktest tests and golden files in testdata/; not vendored
+README.md, Taskfile.yml     not vendored
 ```
+
+A file that no component imports but a site needs (an image, a script module a site loads itself) would be listed in the manifest's `files:` (`files: [static/]`) so `brick vendor` copies it too.
 
 | Component | Shows | Example |
 |---|---|---|
@@ -41,17 +44,19 @@ The styles read the library's own `--acme-*` tokens, and each token falls back t
 
 ### Vendored from the tag (no Go needed)
 
-List it in the site's `brick.yaml`. The path after the repository names the folder that holds the manifest:
+List it in the site's `brick.yaml`. The library is the repository's root, so the spec is the repository and the tag:
 
 ```yaml
 libraries:
-  - github.com/ubgo/brick-example-library/acme-ui@v0.1.0
+  - github.com/ubgo/brick-example-library@v0.2.0
 ```
+
+(`v0.1.0` kept the library in an `acme-ui/` sub-folder, `github.com/ubgo/brick-example-library/acme-ui@v0.1.0`; that tag stays as it was.)
 
 Then fetch it and commit what it writes:
 
 ```sh
-brick vendor          # copies acme-ui/ into brick_modules/ and pins every file in brick.lock
+brick vendor          # copies the library into brick_modules/ and pins every file in brick.lock
 brick vendor -check   # in CI: brick_modules/ matches brick.lock, offline
 ```
 
@@ -63,14 +68,14 @@ Component names are global across a site's libraries, and the project's own `com
 
 ```yaml
 libraries:
-  - from: github.com/ubgo/brick-example-library/acme-ui@v0.1.0
+  - from: github.com/ubgo/brick-example-library@v0.2.0
     prefix: Acme              # <AcmeStatCard>, <AcmeNote>, …
     only: [StatCard, Note]    # the other components are not offered
 ```
 
 ### Embedded in a Go program
 
-The root of this repository is also a Go package that embeds the folder, so a Go program can use the library with no vendoring; `go.mod` pins its version:
+The root of this repository is also a Go package that embeds the library's files, so a Go program can use the library with no vendoring; `go.mod` pins its version:
 
 ```go
 import acmeui "github.com/ubgo/brick-example-library"
@@ -105,8 +110,8 @@ The tests in `acmeui_test.go` build an engine exactly as a host would and pin ea
 ### Releasing a version
 
 1. Run `task check`.
-2. Bump `brick:` in `acme-ui/brick-library.yaml` if a component starts using a newer engine feature.
-3. Tag and push: `git tag v0.1.1 && git push origin v0.1.1`. Never move a published tag: `brick vendor` refuses a tag whose files changed under a pinned `brick.lock`.
+2. Bump `brick:` in `brick-library.yaml` if a component starts using a newer engine feature.
+3. Tag and push: `git tag v0.2.1 && git push origin v0.2.1`. Never move a published tag: `brick vendor` refuses a tag whose files changed under a pinned `brick.lock`.
 
 Sites upgrade by changing the tag in `brick.yaml` and running `brick vendor`.
 
@@ -114,7 +119,8 @@ Sites upgrade by changing the tag in `brick.yaml` and running `brick vendor`.
 
 | This library | Works with |
 |---|---|
-| v0.1.0 | brick `>=0.1.0` (the manifest's `brick:` pin); the Go package and tests build against the brick commit in `go.mod` |
+| v0.2.0 | the library at the repository root; brick `>=0.1.0` (the manifest's `brick:` pin), and a `brick vendor` that copies only what the manifest declares (brick after commit `df528cc`; an older one also copies the README, Taskfile and `go.mod`); the Go package and tests build against the brick commit in `go.mod` |
+| v0.1.0 | the library in the `acme-ui/` sub-folder; brick `>=0.1.0` |
 
 ## License
 
