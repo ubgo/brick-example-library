@@ -62,8 +62,8 @@ staff:
 	}
 	for name, body := range cases {
 		t.Run(name, func(t *testing.T) {
-			eng := engine(t, brick.Options{}, "content/"+name+".html", body)
-			bricktest.Golden(t, name, []byte(render(t, eng, "content/"+name+".html")))
+			eng := engine(t, brick.Options{}, "content/"+name+".brick", body)
+			bricktest.Golden(t, name, []byte(render(t, eng, "content/"+name+".brick")))
 		})
 	}
 }
@@ -71,8 +71,8 @@ staff:
 // The manifest lists Tokens under global:, so a page links its stylesheet
 // without writing <Tokens />.
 func TestTokensAreGlobal(t *testing.T) {
-	eng := engine(t, brick.Options{}, "content/index.html", `{{ assets }}<Note><p>Hi</p></Note>`)
-	out := render(t, eng, "content/index.html")
+	eng := engine(t, brick.Options{}, "content/index.brick", `{{ assets }}<Note><p>Hi</p></Note>`)
+	out := render(t, eng, "content/index.brick")
 	for _, want := range []string{"/Tokens.", "/Note."} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %s stylesheet in:\n%s", want, out)
@@ -87,12 +87,12 @@ func TestOneofRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 	eng, err := brick.New(brick.Options{
-		FS:        bricktest.Theme("content/index.html", `<StatCard label="x" value="1" trend="sideways" />`),
+		FS:        bricktest.Theme("content/index.brick", `<StatCard label="x" value="1" trend="sideways" />`),
 		Scripting: sc,
 		Libraries: []brick.Library{acmeui.Library()},
 	})
 	if err == nil {
-		_, err = eng.Render(context.Background(), "content/index.html", nil)
+		_, err = eng.Render(context.Background(), "content/index.brick", nil)
 	}
 	if err == nil || !strings.Contains(err.Error(), "trend") {
 		t.Fatalf("want an error naming trend, got %v", err)
@@ -101,8 +101,8 @@ func TestOneofRefused(t *testing.T) {
 
 // PriceTag's loader refuses a discount out of range.
 func TestPriceTagDiscountRange(t *testing.T) {
-	eng := engine(t, brick.Options{}, "content/index.html", `<PriceTag amount="10" discount="95" />`)
-	_, err := eng.Render(context.Background(), "content/index.html", nil)
+	eng := engine(t, brick.Options{}, "content/index.brick", `<PriceTag amount="10" discount="95" />`)
+	_, err := eng.Render(context.Background(), "content/index.brick", nil)
 	if err == nil || !strings.Contains(err.Error(), "discount must be between 0 and 90") {
 		t.Fatalf("want the discount error, got %v", err)
 	}
@@ -110,8 +110,8 @@ func TestPriceTagDiscountRange(t *testing.T) {
 
 // VoteButton is stateful: a click toggles the vote on, a second click off.
 func TestVoteButtonToggles(t *testing.T) {
-	eng := engine(t, brick.Options{}, "content/index.html", `<VoteButton label="Helpful" />`)
-	page := bricktest.Live(t, eng, "content/index.html")
+	eng := engine(t, brick.Options{}, "content/index.brick", `<VoteButton label="Helpful" />`)
+	page := bricktest.Live(t, eng, "content/index.brick")
 	vote := page.Component("VoteButton")
 	vote.AssertSet(t, "votes", 0)
 
@@ -134,8 +134,8 @@ func TestPrefixAndOnly(t *testing.T) {
 	lib := acmeui.Library()
 	lib.Prefix = "Acme"
 	lib.Only = []string{"TeamList"}
-	eng := engine(t, brick.Options{Libraries: []brick.Library{lib}}, "content/index.html", `<AcmeTeamList heading="People" />`)
-	out := render(t, eng, "content/index.html")
+	eng := engine(t, brick.Options{Libraries: []brick.Library{lib}}, "content/index.brick", `<AcmeTeamList heading="People" />`)
+	out := render(t, eng, "content/index.brick")
 	if !strings.Contains(out, "Alice Ng") || !strings.Contains(out, "People") {
 		t.Fatalf("prefixed TeamList did not render its data:\n%s", out)
 	}

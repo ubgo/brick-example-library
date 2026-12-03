@@ -1,4 +1,4 @@
-<brick-assets><link rel="stylesheet" href="/_brick/c/StatCard.6c8b2367.css" integrity="sha384-3bLE/I710k3JuTmcqMGC5NklQIScn2sY8tF+AD+RJ70Hiqaq5OXAr+GKCc0agQIE"><link rel="stylesheet" href="/_brick/c/Tokens.683606e5.css" integrity="sha384-A+q/QD/UKmJvfIcvJ6FpUEreHalt/AcZMGgxUjIVYoot+KG17k6juV5a3pzGB3RM"></brick-assets><article class="acme-stat acme-stat--flat" >
+<brick-assets><link rel="stylesheet" href="/_brick/c/StatCard.941f0047.css" integrity="sha384-gXAykq/78Jnn1llHxxVni8gIY3jjn7GfU3F3spPThWpp/sjylFShYO3EP9iQgWiA"><link rel="stylesheet" href="/_brick/c/Tokens.b87c65dd.css" integrity="sha384-NSP+1HG00FkEIyAK/8v4SzZEuvS/tGVuV07uLOYWgDV513DoMSYDaEgnXqEZghd1"></brick-assets><article class="acme-stat acme-stat--flat" >
   <p class="acme-stat__label">Users</p>
   <p class="acme-stat__value">42</p>
 </article>
