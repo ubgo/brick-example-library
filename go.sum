@@ -1,9 +1,9 @@
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/ubgo/brick v0.0.0-20261127085527-df528cc33a2f h1:cVReGYN0h6AEbnt+RoMkXHZ0FqtqOrQoH/y9LAMlggc=
-github.com/ubgo/brick v0.0.0-20261127085527-df528cc33a2f/go.mod h1:7xvsESmxNOJzzLgfT//OyRlK9OIoE7mfRWwIeGphpvI=
-github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261127085527-df528cc33a2f h1:DMf9hzPE6yKVdho3/mpcwskT/OR6duJSKp09f6KI4J8=
-github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261127085527-df528cc33a2f/go.mod h1:Q+ZnOeNLUzPABCYZNYKqw/hHjWLOa8iOi7JGA27CE+g=
+github.com/ubgo/brick v0.0.0-20261203122822-bc18da2d41c9 h1:NOOAx8y+9Oi9VyNcJ7cUrm4KU4dS8BhchdkZohS2g8I=
+github.com/ubgo/brick v0.0.0-20261203122822-bc18da2d41c9/go.mod h1:ju2HvxKTgE0PrwZIROpCMwLz2lhvUDlBftcoDahOavw=
+github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261203122822-bc18da2d41c9 h1:0d+NvkhRdiWACAw/CqmcPN5R0yHnl3InS/qfqws+2OY=
+github.com/ubgo/brick/contrib/script-starlark v0.0.0-20261203122822-bc18da2d41c9/go.mod h1:AZ0A83YJaRc8Qzf94zMvKJRxCJB8RGDGXMFINEfkN5g=
 go.starlark.net v0.0.0-20260908191801-89a6a09411d5 h1:X8HyonnLxrmAbdeMIEGEJVZ/yg6WykLZyAZmpCLSfMA=
 go.starlark.net v0.0.0-20260908191801-89a6a09411d5/go.mod h1:Iue6g6iirlfLoVi/DYCi5/x0h/bAOuWF3dULTKpt2Vo=
 go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=

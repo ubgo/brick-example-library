@@ -13,12 +13,12 @@ The library is the root of this repository. The README, Taskfile, Go package and
 ```text
 brick-library.yaml          the manifest: name, components folder, engine pin, global stylesheets
 components/
-  Tokens.html               --acme-* design tokens, linked on every page (global:)
-  StatCard.html + .css      typed props with oneof, its own sibling stylesheet
-  Note.html                 slots: required children, optional title and actions blocks
-  PriceTag.html             a Starlark loader (lib/money.star) computes the price
-  TeamList.html             reads the library's own data/team.yaml; a scoped slot draws each row
-  VoteButton.html           a stateful component with an action
+  Tokens.brick              --acme-* design tokens, linked on every page (global:)
+  StatCard.brick + .css     typed props with oneof, its own sibling stylesheet
+  Note.brick                slots: required children, optional title and actions blocks
+  PriceTag.brick            a Starlark loader (lib/money.star) computes the price
+  TeamList.brick            reads the library's own data/team.yaml; a scoped slot draws each row
+  VoteButton.brick          a stateful component with an action
 data/team.yaml              sample people (synthetic names), imported by TeamList
 lib/money.star              price arithmetic, imported by PriceTag
 LICENSE                     travels with every vendored copy
@@ -119,6 +119,7 @@ Sites upgrade by changing the tag in `brick.yaml` and running `brick vendor`.
 
 | This library | Works with |
 |---|---|
+| main (not tagged yet) | the components are `.brick` files, so a site needs a brick that reads `.brick` (commit `bc18da2` or later); the Go package and tests build against that commit |
 | v0.2.0 | the library at the repository root; brick `>=0.1.0` (the manifest's `brick:` pin), and a `brick vendor` that copies only what the manifest declares (brick after commit `df528cc`; an older one also copies the README, Taskfile and `go.mod`); the Go package and tests build against the brick commit in `go.mod` |
 | v0.1.0 | the library in the `acme-ui/` sub-folder; brick `>=0.1.0` |
 
